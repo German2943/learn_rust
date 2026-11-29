@@ -1,7 +1,7 @@
 ## what's a macro? how doe sit differ from a function?
      a macro is a feature that writes a block of code during compilation.
      It differs from a funcion primarly in two aspects: the first one is that it is not a call, it is writing the chunk of code that the macro holds in the pre-compiled file. The second one is that a macro is more flexible since it does not take a type-checked value, but any piece of syntax
-## What do cargo new, cd and cargo add do, and what is the role of Cargo.toml in a Rust project?
+## What do cargo new and cargo add do, and what is the role of Cargo.toml in a Rust project?
     cargo new creates a project and its configuration file where the needed extern crates will be needed.
 
     cargo add is to add a new dependency (crate) needed for the project
@@ -55,6 +55,19 @@ Project (your idea, not a Cargo term)
 - A dependency is always a separate package with its own crate(s), compiled separately from yours.
 - Dependency sources: registry (crates.io), `path` (local folder), `git`.
 - Optional: a workspace groups several packages under one top-level `Cargo.toml`.
+
+
+## basic commands
     
+    $ rustc main.rs # compile .rs files
+    $ ./main #run
+
+    $ cargo new project_name # create a project
 
 
+    $ cargo build # builds/compiles the project (must be inside the project's top directory)
+    $ ./target/debug/project_name # run the project
+
+
+    $ cargo run # compile and run
+    $ cargo check # verifies if the project compiles but does not actually compiles nor generates the binary
