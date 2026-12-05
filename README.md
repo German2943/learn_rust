@@ -71,3 +71,5 @@ Project (your idea, not a Cargo term)
 
     $ cargo run # compile and run
     $ cargo check # verifies if the project compiles but does not actually compiles nor generates the binary
+
+    $ cargo build --release makes an optimized binary that runs faster but is slower to compile and harder to debugg since it is no longer a roughly exact translation of the source code
