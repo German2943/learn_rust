@@ -1,0 +1,4 @@
+    Checking struct_ownership v0.1.0 (/home/germanr/projects/rust/learning/chapter5/struct_ownership)
+error: could not compile `struct_ownership` (bin "struct_ownership") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `struct_ownership` (bin "struct_ownership" test) due to 2 previous errors
