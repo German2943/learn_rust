@@ -70,7 +70,9 @@ impl entity {
         println!("-------------");
         println!("{}", self.name.to_uppercase());
         println!("-------------");
-        println!("");
+        println!("id: {}", self.id);
+        println!("level: {}", self.level);
+        println!("HP: {0}/{1}", self.hp, self.max_health);
         println!("attack: {}", self.attack);
         println!("defense: {}", self.defense);
         if self.player_status {
@@ -78,6 +80,9 @@ impl entity {
         } else {
             println!("status: enemy");
         }
+    }
+    fn is_alive(&self) -> bool {
+        self.hp > 0
     }
 }
 
@@ -102,10 +107,10 @@ fn main() {
     );
     id_generator = id_generator + 1;
     item_generator = item_generator + 1;
-    let mut character = entity::create(
+    let mut goblin = entity::create(
         id_generator,
         String::from("goblin"),
-        true,
+        false,
         1,
         100,
         10,
@@ -117,4 +122,16 @@ fn main() {
             value: 5,
         }],
     );
+    loop {
+        goblin.damage(character.attack);
+        if !goblin.is_alive() {
+            break;
+        }
+        character.damage(goblin.attack);
+        if !character.is_alive() {
+            break;
+        }
+    }
+    character.display_info();
+    goblin.display_info();
 }
