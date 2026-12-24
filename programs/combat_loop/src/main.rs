@@ -52,6 +52,23 @@ impl entity {
     fn heal(&mut self, heal: i32) {
         self.hp = self.hp + heal;
     }
+    /*
+
+
+
+    something worth mentioning happened when
+    creating this method, the item argument has
+    the ownership over the Item instance it stores
+    until the following line is  reached: self.inventory[self.current_inventory_index] = item;
+
+    so, the Item instance is now owned by the
+    inventory attribute of the Entity instance
+    the methid was called upon
+
+    this is a direct consequence of structs NOT
+    implenting the copy trait directly
+
+     */
     fn equip(&mut self, item: Item) {
         if self.current_inventory_index < 10 {
             self.inventory[self.current_inventory_index] = item;
